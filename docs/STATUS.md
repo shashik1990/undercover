@@ -1,10 +1,14 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The claims pilot is being built from `docs/PLAN.md`.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
+- `backend/`: the claims, policies, customers and reference records, read through the API. The records are in SQLite, in `backend/undercover.db`, filled from `data/` when the backend first starts.
+- `agent/`: a hello-world agent
 - `dashboard/`: one page that shows whether the backend is up
 - `e2e/`: one test of that page
 
-Nothing of UnderCover is built yet. Update this file as you build.
+## Commands
+
+- `npm run dev`: start the backend on port 8000 and the dashboard on port 5173
+- `uv run -m backend.reset`: put the database back to its starting records
+- `npm run check`: run every check
