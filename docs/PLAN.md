@@ -81,13 +81,13 @@ Add the operations that change a claim: start, record a step, record a decision,
 
 **Why before the agent:** the payment block must hold whatever the agent does, so it is built and tested without one.
 
-- [ ] Tests cover each state change in the table above, and a 409 for each one that isn't allowed.
-- [ ] Approving $1,000.00 makes a claim `decided`; approving $1,000.01 makes it `awaiting_signoff`.
-- [ ] Paying a claim that is waiting for sign-off returns 409 and records no payment.
-- [ ] Tests cover the other three payment refusals: no approval, the wrong amount and a second payment.
-- [ ] Signing off records the handler, the time and one payment, and makes the claim `decided`.
-- [ ] An approval with no payout, or a decline or referral with one, returns 422.
-- [ ] A second decision on the same claim returns 409.
+- [x] Tests cover each state change in the table above, and a 409 for each one that isn't allowed.
+- [x] Approving $1,000.00 makes a claim `decided`; approving $1,000.01 makes it `awaiting_signoff`.
+- [x] Paying a claim that is waiting for sign-off returns 409 and records no payment.
+- [x] Tests cover the other three payment refusals: no approval, the wrong amount and a second payment.
+- [x] Signing off records the handler, the time and one payment, and makes the claim `decided`.
+- [x] An approval with no payout, or a decline or referral with one, returns 422.
+- [x] A second decision on the same claim returns 409.
 
 ## Phase 3: The agent
 

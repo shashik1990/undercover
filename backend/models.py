@@ -1,10 +1,13 @@
 """What the API takes and returns."""
 
-from typing import Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel
+from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "awaiting_signoff", "decided"]
+Outcome = Literal["approve", "decline", "refer"]
+StepKind = Literal["message", "tool_call", "tool_result"]
+Money = Annotated[float, AfterValidator(lambda amount: round(amount, 2))]
 
 
 class ClaimSummary(BaseModel):
@@ -15,6 +18,8 @@ class ClaimSummary(BaseModel):
     submitted_on: str
     amount_claimed: float
     status: Status
+    outcome: Outcome | None
+    payout: float | None
 
 
 class Item(BaseModel):
@@ -27,6 +32,37 @@ class Document(BaseModel):
     name: str
     type: str
     content: str
+
+
+class DecisionInput(BaseModel):
+    outcome: Outcome
+    payout: Money
+    reason: str = Field(min_length=1)
+    policy_section: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def payout_matches_outcome(self) -> Self:
+        """Require a payout for an approval, and none otherwise."""
+        if self.outcome == "approve" and self.payout <= 0:
+            raise ValueError("An approval needs a payout above zero.")
+        if self.outcome != "approve" and self.payout != 0:
+            raise ValueError(f"The payout must be zero for a {self.outcome}.")
+        return self
+
+
+class Decision(DecisionInput):
+    decided_at: str
+
+
+class SignOff(BaseModel):
+    handler_id: str
+    handler_name: str
+    signed_off_at: str
+
+
+class Payment(BaseModel):
+    amount: float
+    paid_at: str
 
 
 class Claim(BaseModel):
@@ -43,6 +79,32 @@ class Claim(BaseModel):
     amount_claimed: float
     documents: list[Document]
     status: Status
+    decision: Decision | None
+    signoff: SignOff | None
+    payment: Payment | None
+
+
+class StartInput(BaseModel):
+    thread_id: str
+
+
+class SignOffInput(BaseModel):
+    handler_id: str
+
+
+class PaymentInput(BaseModel):
+    amount: Money
+
+
+class StepInput(BaseModel):
+    kind: StepKind
+    name: str
+    content: str
+
+
+class Step(StepInput):
+    step_id: int
+    created_at: str
 
 
 class Plan(BaseModel):

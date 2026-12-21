@@ -18,7 +18,35 @@ TABLES = {
         claim_id TEXT PRIMARY KEY,
         customer_id TEXT NOT NULL REFERENCES customers,
         data TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'waiting'
+        status TEXT NOT NULL DEFAULT 'waiting',
+        thread_id TEXT
+    """,
+    "steps": """
+        step_id INTEGER PRIMARY KEY,
+        claim_id TEXT NOT NULL REFERENCES claims,
+        kind TEXT NOT NULL,
+        name TEXT NOT NULL,
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    """,
+    "decisions": """
+        claim_id TEXT PRIMARY KEY REFERENCES claims,
+        outcome TEXT NOT NULL,
+        payout REAL NOT NULL,
+        reason TEXT NOT NULL,
+        policy_section TEXT NOT NULL,
+        decided_at TEXT NOT NULL
+    """,
+    "signoffs": """
+        claim_id TEXT PRIMARY KEY REFERENCES claims,
+        handler_id TEXT NOT NULL,
+        handler_name TEXT NOT NULL,
+        signed_off_at TEXT NOT NULL
+    """,
+    "payments": """
+        claim_id TEXT PRIMARY KEY REFERENCES claims,
+        amount REAL NOT NULL,
+        paid_at TEXT NOT NULL
     """,
 }
 
@@ -28,12 +56,18 @@ def read_data(name: str) -> Any:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+def as_dict(cursor: sqlite3.Cursor, row: tuple[Any, ...]) -> dict[str, Any]:
+    """Return a row as a dictionary."""
+    names = [column[0] for column in cursor.description]
+    return dict(zip(names, row, strict=True))
+
+
 @contextmanager
 def database() -> Iterator[sqlite3.Connection]:
     """Open the database for one transaction, which rolls back on an error."""
     path = os.getenv("UNDERCOVER_DB") or BACKEND / "undercover.db"
     db = sqlite3.connect(path, isolation_level=None)
-    db.row_factory = sqlite3.Row
+    db.row_factory = as_dict
     try:
         db.execute("PRAGMA foreign_keys = ON")
         db.execute("BEGIN IMMEDIATE")
