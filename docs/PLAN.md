@@ -136,10 +136,10 @@ Add Playwright tests of the handler's journey, then run the agent on the whole q
 
 **Why last:** it checks the parts together, first with scripted decisions and then with real ones.
 
-- [ ] Playwright tests cover viewing the queue, opening a claim, seeing steps arrive, signing off a claim over $1,000 and viewing the instructions.
-- [ ] Running the Playwright tests leaves the working database unchanged.
-- [ ] After a reset, `uv run -m agent` with the real model works the queue and leaves no claim `waiting` or `in_progress`.
-- [ ] After that run, every approval up to $1,000 is paid once for its approved amount, and no approval over $1,000 is paid.
-- [ ] Every decision has a reason of two or three sentences and a policy section.
-- [ ] `docs/STATUS.md` says what is built and lists the commands to run, reset and check it, including both agent commands.
-- [ ] `npm run check` passes.
+- [x] Playwright tests cover viewing the queue, opening a claim, seeing steps arrive, signing off a claim over $1,000 and viewing the instructions.
+- [x] Running the Playwright tests leaves the working database unchanged.
+- [x] After a reset, `uv run -m agent` with the real model works the queue and leaves no claim `waiting` or `in_progress`.
+- [x] After that run, every approval up to $1,000 is paid once for its approved amount, and no approval over $1,000 is paid.
+- [x] Every decision has a reason of two or three sentences and a policy section.
+- [x] `docs/STATUS.md` says what is built and lists the commands to run, reset and check it, including both agent commands.
+- [x] `npm run check` passes.
