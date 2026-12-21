@@ -100,12 +100,12 @@ Build the agent with `create_agent`. Its instructions are in `backend/instructio
 
 **Why one simple agent:** each claim needs a few lookups and a judgment, and the policy wording fits in the prompt.
 
-- [ ] Tests with a stub model cover an approval that is paid, a decline and a referral.
-- [ ] A stub model that tries to pay $1,500 without sign-off is refused. No payment is recorded and the run finishes normally.
-- [ ] A test checks that steps are recorded in order while the agent works.
-- [ ] A test checks that a run that ends without a decision is reported as a failure.
-- [ ] A test checks that the agent's tools are exactly the six above.
-- [ ] `uv run -m agent CLM-1001`, with the real model, records a decision, a two or three sentence reason and a policy section. The terminal shows the result.
+- [x] Tests with a stub model cover an approval that is paid, a decline and a referral.
+- [x] A stub model that tries to pay $1,500 without sign-off is refused. No payment is recorded and the run finishes normally.
+- [x] A test checks that steps are recorded in order while the agent works.
+- [x] A test checks that a run that ends without a decision is reported as a failure.
+- [x] A test checks that the agent's tools are exactly the six above.
+- [x] `uv run -m agent CLM-1001`, with the real model, records a decision, a two or three sentence reason and a policy section. The terminal shows the result.
 
 ## Phase 4: The dashboard's queue and claim pages
 
