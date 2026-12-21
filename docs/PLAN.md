@@ -125,10 +125,10 @@ Add the agent's steps to the claim page, updating as it works. Add the sign-off 
 
 **Why together:** these are the handler's view into the agent and their control over it.
 
-- [ ] Component tests cover the steps, the sign-off panel and the instructions page.
-- [ ] With a claim's page open in the browser, `uv run -m agent <claim id>` makes new steps appear without a refresh.
-- [ ] The sign-off panel appears only on claims waiting for sign-off. Signing off shows the handler's name and the payment.
-- [ ] The instructions page shows the text in `backend/instructions.md` and has no way to edit it.
+- [x] Component tests cover the steps, the sign-off panel and the instructions page.
+- [x] With a claim's page open in the browser, `uv run -m agent <claim id>` makes new steps appear without a refresh.
+- [x] The sign-off panel appears only on claims waiting for sign-off. Signing off shows the handler's name and the payment.
+- [x] The instructions page shows the text in `backend/instructions.md` and has no way to edit it.
 
 ## Phase 6: End to end
 

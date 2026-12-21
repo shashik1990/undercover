@@ -5,6 +5,7 @@ import type {
   Customer,
   Policy,
   PreviousClaim,
+  Step,
 } from "./api";
 
 export const claim: Claim = {
@@ -52,6 +53,16 @@ export function summaryOf(details: Partial<ClaimSummary>): ClaimSummary {
     payout: null,
     ...details,
   };
+}
+
+export function stepOf(
+  step_id: number,
+  kind: Step["kind"],
+  name: string,
+  content: string,
+): Step {
+  const created_at = "2026-12-22T12:00:00+00:00";
+  return { step_id, kind, name, content, created_at };
 }
 
 const policy: Policy = {
@@ -111,6 +122,11 @@ export function stubBackend(records: Record<string, unknown>) {
     "/api/policies/POL-2001": policy,
     "/api/customers/CUS-3001": customer,
     "/api/customers/CUS-3001/claims": history,
+    "/api/claims/CLM-1001/steps": [],
+    "/api/handlers": [
+      { handler_id: "HND-01", name: "Dana Whitfield", role: "Senior" },
+      { handler_id: "HND-02", name: "Marcus Oyelaran", role: "Handler" },
+    ],
     ...records,
   };
   const fetch = vi.fn((path: string, options?: RequestInit) => {

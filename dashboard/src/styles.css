@@ -261,6 +261,107 @@ thead th.number {
   font-size: 20px;
 }
 
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+.steps time {
+  color: var(--quiet);
+}
+
+.steps strong {
+  font-weight: 600;
+}
+
+.steps p {
+  margin: 0;
+}
+
+summary {
+  width: fit-content;
+  color: var(--link);
+  cursor: pointer;
+}
+
+pre {
+  margin: 8px 0 0;
+  overflow: auto;
+  max-height: 320px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--inset);
+  font:
+    13px/1.55 "JetBrains Mono",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.instructions pre {
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+}
+
+form label {
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
+}
+
+select,
+button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+}
+
+select {
+  background: var(--inset);
+  color: var(--ink);
+}
+
+button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cerulean);
+  outline-offset: 2px;
+}
+
+[role="alert"] {
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
 dl {
   margin: 0;
 }

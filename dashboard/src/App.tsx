@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { ClaimPage } from "./ClaimPage";
+import { Instructions } from "./Instructions";
 import { Queue } from "./Queue";
 
 function onHashChange(notify: () => void) {
@@ -14,7 +15,7 @@ function Page({ hash }: Readonly<{ hash: string }>) {
     const claimId = hash.slice("#/claims/".length);
     return <ClaimPage key={claimId} claimId={claimId} />;
   }
-  return <Queue />;
+  return hash === "#/instructions" ? <Instructions /> : <Queue />;
 }
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
           UnderCover
         </a>
         <a href="#/">Queue</a>
+        <a href="#/instructions">Agent instructions</a>
       </nav>
       <main>
         <Page hash={hash} />

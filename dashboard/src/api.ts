@@ -88,6 +88,20 @@ export interface PreviousClaim {
   amount_paid: number;
 }
 
+export interface Step {
+  step_id: number;
+  kind: "message" | "tool_call" | "tool_result";
+  name: string;
+  content: string;
+  created_at: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+  role: string;
+}
+
 async function getJson(path: string): Promise<unknown> {
   const response = await fetch(path);
   if (!response.ok) throw new Error(response.statusText);
@@ -108,3 +122,21 @@ export const getCustomer = async (customerId: string) =>
 
 export const getClaimHistory = async (customerId: string) =>
   (await getJson(`/api/customers/${customerId}/claims`)) as PreviousClaim[];
+
+export const listSteps = async (claimId: string) =>
+  (await getJson(`/api/claims/${claimId}/steps`)) as Step[];
+
+export const listHandlers = async () =>
+  (await getJson("/api/handlers")) as Handler[];
+
+export const getInstructions = async () =>
+  (await getJson("/api/instructions")) as { text: string };
+
+export async function signOff(claimId: string, handlerId: string) {
+  const response = await fetch(`/api/claims/${claimId}/signoff`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handler_id: handlerId }),
+  });
+  if (!response.ok) throw new Error(response.statusText);
+}

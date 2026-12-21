@@ -33,3 +33,7 @@ export function label(code: string) {
   const words = code.replaceAll("_", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
+
+export function time(value: string) {
+  return new Date(value).toLocaleTimeString("en-US", { timeStyle: "medium" });
+}
