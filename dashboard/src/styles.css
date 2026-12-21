@@ -1,0 +1,294 @@
+:root {
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --midnight: #073b4c;
+
+  color-scheme: light dark;
+  --page: light-dark(#f0f4f5, #04232e);
+  --panel: light-dark(#fff, #000);
+  --ink: light-dark(var(--midnight), #cdd8db);
+  --quiet: light-dark(#456370, #93a7ae);
+  --link: light-dark(#0b6785, #5cc3e4);
+  --inset: light-dark(#f0f4f5, #0c1d24);
+
+  background: var(--page);
+  color: var(--ink);
+  font:
+    400 15px/1.55 "Instrument Sans",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+nav,
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 28px;
+}
+
+nav {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+main {
+  padding-top: 4px;
+  padding-bottom: 48px;
+}
+
+a {
+  color: var(--link);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+h3 {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+small {
+  display: block;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+.panel {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel > :last-child,
+article > :last-child {
+  margin-bottom: 0;
+}
+
+.code,
+.number {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.table {
+  overflow-x: auto;
+  padding: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.panel:not(.table) :is(th, td) {
+  padding: 6px 0;
+}
+
+th {
+  font-weight: 600;
+}
+
+th.number {
+  font: inherit;
+  font-weight: 600;
+}
+
+thead th {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
+thead th.number {
+  font-size: 13px;
+}
+
+.table tbody tr {
+  position: relative;
+}
+
+.table tbody tr:hover {
+  background: var(--inset);
+}
+
+.table td a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.outcome {
+  font-weight: 600;
+}
+
+.decided {
+  background: var(--sea-green);
+  color: var(--midnight);
+}
+
+.waiting {
+  background: var(--marigold);
+  color: var(--midnight);
+}
+
+.awaiting_signoff {
+  background: var(--coral);
+  color: var(--midnight);
+}
+
+.in_progress {
+  background: var(--cerulean);
+  color: #fff;
+}
+
+.refer {
+  background: var(--raspberry);
+  color: #fff;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 500;
+}
+
+.counts strong {
+  display: block;
+  font:
+    500 28px/1.2 "JetBrains Mono",
+    monospace;
+}
+
+.claim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.claim-header h1 {
+  margin-bottom: 8px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 20px;
+  color: var(--quiet);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+}
+
+.verdict .number {
+  font-size: 20px;
+}
+
+dl {
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+
+dt {
+  color: var(--quiet);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+@media (width < 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

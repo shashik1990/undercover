@@ -113,11 +113,11 @@ Build the queue, with each claim's state and a count for each state, and the cla
 
 **Why before the live view:** these pages are useful with the decisions already recorded, and the live view sits inside them.
 
-- [ ] Component tests cover the queue, the claim page, and a claim with and without a decision.
-- [ ] In the browser, the queue shows 25 claims and the counts add up to 25.
-- [ ] Opening CLM-1001 shows its story, 3 items, 4 documents, policy, customer and the decision from Phase 3.
-- [ ] Refreshing a claim page, or using the back button, shows the right page.
-- [ ] Both pages are readable in light and dark mode and at a laptop width, with no browser console errors.
+- [x] Component tests cover the queue, the claim page, and a claim with and without a decision.
+- [x] In the browser, the queue shows 25 claims and the counts add up to 25.
+- [x] Opening CLM-1001 shows its story, 3 items, 4 documents, policy, customer and the decision from Phase 3.
+- [x] Refreshing a claim page, or using the back button, shows the right page.
+- [x] Both pages are readable in light and dark mode and at a laptop width, with no browser console errors.
 
 ## Phase 5: Live steps, sign-off and instructions
 

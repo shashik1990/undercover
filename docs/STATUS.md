@@ -4,8 +4,8 @@ The claims pilot is being built from `docs/PLAN.md`.
 
 - `backend/`: the claims, policies, customers and reference records, read through the API. The records are in SQLite, in `backend/undercover.db`, filled from `data/` when the backend first starts. The API also records steps, decisions, sign-offs and payments, and refuses to pay more than $1,000 without a handler's sign-off.
 - `agent/`: the UnderCover Agent. It reads a claim, the policy, the claim history and the policy wording, records a decision and pays what it's allowed to. Its instructions are in `backend/instructions.md`, and its tools work only on the claim in hand.
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+- `dashboard/`: the claims queue, and each claim in full with the agent's decision and payment. Pages refresh every two seconds.
+- `e2e/`: tests of the dashboard, on their own ports and database
 
 ## Commands
 
