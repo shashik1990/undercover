@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot is built, following `docs/PLAN.md`.
+The claims pilot is built, following `docs/PLAN.md`. `docs/HOW_IT_WORKS.md` explains how the code fits together.
 
 - `backend/`: FastAPI over UnderCover's records, in SQLite. The database is `backend/undercover.db`, or the path in `UNDERCOVER_DB`, and it's filled from `data/` when the backend first starts. It records steps, decisions, sign-offs and payments, and refuses to pay more than $1,000 without a handler's sign-off.
 - `agent/`: the UnderCover Agent. It reads a claim, the policy, the claim history and the policy wording, records a decision and pays what it's allowed to. Its instructions are in `backend/instructions.md`, and its tools work only on the claim in hand.
