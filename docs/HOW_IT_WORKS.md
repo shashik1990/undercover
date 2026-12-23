@@ -276,6 +276,8 @@ class DecisionInput(BaseModel):
 
 ## 5. The agent
 
+`docs/AGENT_INTERNALS.md` follows the agent line by line, including what LangChain and LangGraph do inside their own code.
+
 ### Files
 
 | File | What it holds |
