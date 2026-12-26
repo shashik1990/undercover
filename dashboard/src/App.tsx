@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { ClaimPage } from "./ClaimPage";
 import { Instructions } from "./Instructions";
 import { Queue } from "./Queue";
+import { ThemeToggle } from "./ThemeToggle";
 
 function onHashChange(notify: () => void) {
   window.addEventListener("hashchange", notify);
@@ -28,6 +29,7 @@ export function App() {
         </a>
         <a href="#/">Queue</a>
         <a href="#/instructions">Agent instructions</a>
+        <ThemeToggle />
       </nav>
       <main>
         <Page hash={hash} />

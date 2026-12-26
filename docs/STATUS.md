@@ -4,7 +4,7 @@ The claims pilot is built, following `docs/PLAN.md`. `docs/HOW_IT_WORKS.md` expl
 
 - `backend/`: FastAPI over UnderCover's records, in SQLite. The database is `backend/undercover.db`, or the path in `UNDERCOVER_DB`, and it's filled from `data/` when the backend first starts. It records steps, decisions, sign-offs and payments, and refuses to pay more than $1,000 without a handler's sign-off.
 - `agent/`: the UnderCover Agent. It reads a claim, the policy, the claim history and the policy wording, records a decision and pays what it's allowed to. Its instructions are in `backend/instructions.md`, and its tools work only on the claim in hand.
-- `dashboard/`: the claims queue, each claim in full with the agent's decision, payment and steps, the sign-off for payouts over $1,000, and the agent's instructions, read only. The queue and the claim pages refresh every two seconds.
+- `dashboard/`: the claims queue, each claim in full with the agent's decision, payment and steps, the sign-off for payouts over $1,000, and the agent's instructions, read only. The queue and the claim pages refresh every two seconds. A Dark mode checkbox at the top of every page switches the theme. It follows the computer's setting until a handler changes it, then the browser remembers their choice.
 - `e2e/`: tests of the dashboard, on their own ports and database, with no model calls.
 
 ## Commands

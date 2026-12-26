@@ -429,6 +429,7 @@ The dashboard is written in **TypeScript**, JavaScript with types, using **React
 | `StepsPanel.tsx` | The agent's steps, each tool call paired with its result |
 | `ClaimRecords.tsx` | The items, documents, policy, customer and claim history panels |
 | `ui.tsx`, `format.ts` | Small shared parts: panels, status chips, money and dates |
+| `ThemeToggle.tsx` | The Dark mode checkbox, which remembers the choice in the browser |
 | `styles.css` | The look, from `docs/BRAND.md`, in light and dark mode |
 
 ### How it stays up to date

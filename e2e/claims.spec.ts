@@ -82,3 +82,19 @@ test("a handler reads the agent's instructions", async ({ page }) => {
     page.getByText("You decide travel insurance claims"),
   ).toBeVisible();
 });
+
+test("a handler's choice of dark mode lasts after a reload", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const toggle = page.getByLabel("Dark mode");
+  const root = page.locator("html");
+  await expect(toggle).not.toBeChecked();
+  await expect(root).toHaveCSS("background-color", "rgb(240, 244, 245)");
+  await toggle.check();
+  await expect(root).toHaveCSS("background-color", "rgb(4, 35, 46)");
+  await page.reload();
+  await expect(toggle).toBeChecked();
+  await expect(root).toHaveCSS("background-color", "rgb(4, 35, 46)");
+});

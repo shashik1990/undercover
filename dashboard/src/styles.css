@@ -58,6 +58,23 @@ a {
   margin-right: auto;
 }
 
+.theme {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.theme input {
+  position: relative;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sea-green);
+}
+
 h1 {
   margin: 8px 0 16px;
   font-size: 28px;
