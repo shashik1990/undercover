@@ -166,4 +166,27 @@ to OpenRouter's temporary budget management. The discrepancy between Sonnet and 
 request size, model pricing, and concurrent request handling. To optimize future benchmarks, implement strategies for managing 
 request volume and timing, while recording all runs for comprehensive analysis.
 
+--------------------------------------------------
+Model       : deepseek/deepseek-v4.1-flash
+Accuracy    : 100.00%
+Cost        : $0.016059
+Time        : 43.02 seconds
+Model calls : 21
+--------------------------------------------------
+
+--------------------------------------------------
+Model       : anthropic/claude-sonnet-5.5
+Accuracy    : 100.00%
+Cost        : $0.316792
+Time        : 34.55 seconds
+Model calls : 16
+--------------------------------------------------
+
+--------------------------------------------------
+Model       : openai/gpt-6-luna
+Accuracy    : 100.00%
+Cost        : $0.004713
+Time        : 47.21 seconds
+Model calls : 23
+--------------------------------------------------
 ```
