@@ -1,4 +1,3 @@
-```markdown
 # week1day5_lab2_experiments
 
 ## Overview
@@ -104,4 +103,3 @@ Cost        : $0.004713
 Time        : 47.21 seconds
 Model calls : 23
 --------------------------------------------------
-```
